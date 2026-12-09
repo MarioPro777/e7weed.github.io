@@ -1,0 +1,74 @@
+---
+title: "Forma biológica según país"
+author: "Mario Gutiérrez Ruiz"
+date: "2026-12-09"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+---
+
+# Hipótesis
+
+* **Hipótesis principal (H1):** El porcentaje de plantas anuales o terófitos (`lifeform == "therophyte"`) es menor entre las malas hierbas presentes en los cultivos del Reino Unido (`fse == 1`) que en el resto del catálogo (`fse == 0`).
+* **Hipótesis nula (H0):** La proporción de especies anuales es igual en ambos grupos.
+
+# Carga de datos
+
+```{r carga_datos, echo=TRUE, warning=FALSE, message=FALSE}
+library(dplyr)
+library(ggplot2)
+
+datos <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
+```
+
+# Filtrado y variables
+
+```{r filtrado_datos, echo=TRUE}
+datos_h2 <- datos %>%
+  filter(taxo == "binome", !is.na(lifeform)) %>%
+  mutate(
+    pais = as.factor(ifelse(fse == 1, "Reino Unido", "Fuera de Reino Unido")),
+    es_anual = ifelse(lifeform == "therophyte", 1, 0)
+  )
+```
+
+# Cálculo de porcentajes
+
+```{r calculo_porcentajes, echo=TRUE}
+tabla_h2 <- datos_h2 %>%
+  group_by(pais) %>%
+  summarise(
+    total = n(),
+    anuales = sum(lifeform == "therophyte"),
+    porcentaje_anuales = round(anuales / total * 100, 1)
+  )
+```
+
+# Tabla de resultados
+
+```{r tabla_resultados, echo=TRUE}
+knitr::kable(tabla_h2, align = "c", caption = "Porcentaje de especies anuales (therophyte) según presencia en Reino Unido")
+```
+
+# Gráfico de barras
+
+```{r grafico_barras, echo=TRUE, fig.align="center"}
+ggplot(tabla_h2) +
+  geom_col(aes(x = pais, y = porcentaje_anuales)) +
+  xlab("Presencia en cultivos del Reino Unido (fse)") +
+  ylab("Porcentaje de especies anuales (%)")
+```
+
+# Modelo estadístico
+
+```{r modelo_glm, echo=TRUE}
+modelo_h2 <- glm(data = datos_h2, es_anual ~ pais, family = "binomial")
+summary(modelo_h2)
+
+(exp(coef(modelo_h2)[2]) - 1) * 100
+```
+
+# Interpretación
+
+En los cultivos del Reino Unido (`fse = 1`), las plantas anuales (terófitos) representan el `r tabla_h2$porcentaje_anuales[2]` % del total, frente al `r tabla_h2$porcentaje_anuales[1]` % fuera del Reino Unido (`fse = 0`). Esta diferencia es estadísticamente significativa ($p < 0,001$), con una reducción del `r abs(round((exp(coef(modelo_h2)[2]) - 1) * 100, 1))` % en las probabilidades (*odds*) de ser anual en el Reino Unido, por lo que se rechaza la hipótesis nula y se confirma **H1**.
