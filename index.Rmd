@@ -1,7 +1,7 @@
 ---
 title: "markdown nuevoo"
 author: "Juan Carlos Roldan Cabello"
-date: "2026-12-09"
+date: 
 output: 
   github_document:
     html_preview: false
@@ -11,10 +11,10 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(include = FALSE)
+knitr::opts_chunk$set(echo = FALSE)
 ```
 
-```{r creacion de datos, include=FALSE}
+```{r creacion de datos, echo=FALSE}
 library(dplyr)
 library(ggplot2)
 
