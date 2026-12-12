@@ -71,15 +71,14 @@ t.test(en_UK ~ origen)
 ```
 
 
-```{r}
+```{r echo=FALSE}
 library(dplyr)
 library(ggplot2)
-install.packages("readxl")
 ```
 
-```{r}
+```{r echo=FALSE}
 library(readxl)
-datos<-read.csv("Weed.csv")
+datos<-read.csv("tax.discoweed_18Dec2017_zenodo.csv")
 ```
 
 
@@ -93,10 +92,10 @@ Hipótesis alternativa (H1): El índice medio de conectividad entre módulos (c)
 El parámetro c (coeficiente de participación) mide entre 0 y 1 hasta qué punto una especie está repartida entre distintos grupos de cultivos (módulos): valores cercanos a 0 indican especies especialistas de un solo tipo de cultivo, mientras que valores altos indican especies generalistas conectadas a múltiples sistemas agrícolas.
 
 
-###Bloque A: Creación de tablas
+### Bloque A: Creación de tablas
 Vamos a filtar los datos para que queden solo los que son de interés para la hipótesis y generar una tabla con las medias y las dispersiones de cada grupo.
 
-```{r h3_tabla, echo=FALSE, warning=FALSE, message=FALSE}
+```{r h3_tabla, echo=FALSE, message=FALSE, warning=FALSE}
 datos_h3 <- datos %>%
   filter(
 	taxo == "binome",
