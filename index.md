@@ -1,7 +1,8 @@
-markdown nuevoo
+Weed plant taxonomy in France and UK
 ================
-Juan Carlos Roldan Cabello
-2026-12-09
+Juan Carlos Roldan Cabello, Antonio José Luna Rael, Salvador Isnard
+Galán y Mario Gutierréz Ruiz
+2026-12-14
 
     ## 
     ## Adjuntando el paquete: 'dplyr'
@@ -148,7 +149,24 @@ hemicriptófitas y terófitas.
 
 </div>
 
-# Test de independencia
+# Hipótesis 4
+
+El objetivo si existen diferencias en los valores de la *variable “c”*
+entre los módulos 1 y 3 del conjunto de datos de malezas. Para ello, se
+compararán las medias de ambos grupos mediante un **t test** para dos
+muestras independientes. Por lo que sacamos dos hipótesis:  
+
+- **Hipótesis nula (H0)**. Las medias de la *variable “c”* son iguales
+  en los módulos 1 y 3 por tanto no existen diferencias significativas
+  entre ambos grupos.  
+
+- **Hipótesis alternativa (H1)**. Las medias de la *variable “c”* son
+  diferentes entre los módulos 1 y 3 por lo que existen diferencias
+  significativas.  
+
+Se establece un nivel de significación de 0.05. Si el pvalor es inferior
+a 0.05 se rechazará la hipótesis nula; si es superior a 0.05 no se
+rechazará.
 
 ## 1. Cargar librerías
 
