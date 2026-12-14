@@ -1,6 +1,8 @@
-markdown nuevoo
+Weed plant taxonomy in France and UK
 ================
-Juan Carlos Roldan Cabello
+Juan Carlos Roldan Cabello, Antonio José Luna Rael, Salvador Isnard
+Galán y Mario Gutierréz Ruiz
+2026-12-14
 
     ## 
     ## Adjuntando el paquete: 'dplyr'

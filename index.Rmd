@@ -1,7 +1,7 @@
 ---
-title: "markdown nuevoo"
-author: "Juan Carlos Roldan Cabello"
-date: 
+title: "Weed plant taxonomy in France and UK"
+author: "Juan Carlos Roldan Cabello, Antonio José Luna Rael, Salvador Isnard Galán y Mario Gutierréz Ruiz"
+date: "`r Sys.Date()`"
 output: 
   github_document:
     html_preview: false
