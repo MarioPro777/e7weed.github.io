@@ -1,8 +1,7 @@
-Weed plant taxonomy in France and UK
+markdown nuevoo
 ================
-Juan Carlos Roldan Cabello, Antonio José Luna Rael, Salvador Isnard
-Galán y Mario Gutierréz Ruiz
-2026-12-14
+Juan Carlos Roldan Cabello
+2026-12-09
 
     ## 
     ## Adjuntando el paquete: 'dplyr'
@@ -148,3 +147,53 @@ hemicriptófitas y terófitas.
 </p>
 
 </div>
+
+# Test de independencia
+
+## 1. Cargar librerías
+
+## 2. Cargar los datos
+
+## 3. Seleccionar los módulos 1 y 3
+
+## 4. Planteamiento de hipótesis
+
+- H0: Las medias de la variable c son iguales en los módulos 1 y 3.
+- H1: Las medias de la variable c son diferentes en los módulos 1 y 3.
+
+## 5. Visualización de los datos
+
+    ## Warning: Removed 12 rows containing non-finite outside the scale range
+    ## (`stat_boxplot()`).
+
+![](index_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
+
+    ## Warning: Removed 10 rows containing non-finite outside the scale range
+    ## (`stat_boxplot()`).
+
+![](index_files/figure-gfm/unnamed-chunk-8-2.png)<!-- -->
+
+## 6. Test estadístico
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  c_module1 and c_module3
+    ## t = -1.8999, df = 314.69, p-value = 0.05836
+    ## alternative hypothesis: true difference in means is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -0.080244456  0.001402588
+    ## sample estimates:
+    ## mean of x mean of y 
+    ## 0.4149839 0.4544048
+
+## 7. Interpretación de los resultados
+
+El test t de Welch obtiene un p-valor aproximado de 0.05836.
+
+Como el p-valor es mayor que 0.05, no rechazamos la hipótesis nula
+
+Por tanto, no existen diferencias estadísticamente significativas entre
+las medias de la variable c de los módulos 1 y 3.
+
+------------------------------------------------------------------------
