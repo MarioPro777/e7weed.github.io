@@ -15,7 +15,7 @@ Galán y Mario Gutierréz Ruiz
     ## 
     ##     intersect, setdiff, setequal, union
 
-# Hipótesis 1
+# Influencia del origen biogeográfico en la presencia de malezas en el Reino Unido y Francia
 
 La distribución de las malezas están fuertemente condicionadas con el
 clima y la historia evolutiva de cada especie. Las especies de origen
@@ -29,16 +29,18 @@ en los campos de cultivo.
 
 Las hipótesis que se formulan para este caso son:  
 
-- **Hipótesis alternatva (H1)**. El porcentaje de especies de malezas
-  registradas en los cultivos de el Reino Unido es significativamente
-  mayor entre las especies de origen euroasiático que entre las de
-  origen mediterráneo.
+- **Hipótesis alternatva (H1)**. El origen biogeográfico determina
+  significativamente la distribución de las malezas en ambos países: las
+  especies euroasiáticas tienen mayor presencia en Reino Unido mientras
+  que las mediterráneas tienen mayor presencia en Francia.  
 
-- **Hipótesis nula (H0)**. El porcentaje de especies de malezas
-  preswentes en los cultivos de el Reino Unido es igual entre las
-  especies de origen euroasiático y las de origen mediterráneo.
+- **Hipótesis nula (H0)**. La proporción de especies presentes tanto en
+  el Reino Unido como en Francia es igual entre las malezas de origen
+  euroasiático y las de origen mediterráneo.
 
-## Análisis descriptivo
+## Datos de Reino Unido
+
+### Análisis descriptivo
 
 | taxref10.CD_REF | binome.discoweed | family | taxo | binome.discoweed.noinfra | taxref10.CD_REF.infra | jauzein | za | biovigilance | fse | farmbio | cambecedes | lifeform | biogeo | red.FR | red.UK | module | c | z |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -55,9 +57,16 @@ Las hipótesis que se formulan para este caso son:
 
 Tabla 1. Comparación de especies de malezas en Reino Unido
 
-![](index_files/figure-gfm/gráfica%20columnas-1.png)<!-- -->
+#### Representación gráfica
 
-## Análisis estadístico
+<figure>
+<img src="index_files/figure-gfm/gráfica%20columnas-1.png"
+alt="Figura 1. Presencia de malezas en cultivos del Reino Unido según el orgien biogeográfico" />
+<figcaption aria-hidden="true">Figura 1. Presencia de malezas en
+cultivos del Reino Unido según el orgien biogeográfico</figcaption>
+</figure>
+
+### Análisis estadístico
 
     ## 
     ##  Welch Two Sample t-test
@@ -71,9 +80,50 @@ Tabla 1. Comparación de especies de malezas en Reino Unido
     ##      mean in group Eurasian mean in group Mediterranean 
     ##                 0.361445783                 0.009146341
 
-Después de haber realizado el análisis observamos que hemos obtenido un
-pvalor \< 0.05 (2.2\*10^⁻16) por lo que aceptamos la hipótesis
-alternativa.
+## Datos de Francia
+
+### Análisis descriptivo
+
+| taxref10.CD_REF | binome.discoweed | family | taxo | binome.discoweed.noinfra | taxref10.CD_REF.infra | jauzein | za | biovigilance | fse | farmbio | cambecedes | lifeform | biogeo | red.FR | red.UK | module | c | z |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 79684 | ABUTILON THEOPHRASTI | Malvaceae | binome | ABUTILON THEOPHRASTI | 79684 | 1 | 0 | 1 | 0 | 0 | 0 | therophyte | Eurasian | NA | NA | NA | NA | NA |
+| 79908 | ACHILLEA MILLEFOLIUM | Asteraceae | binome | ACHILLEA MILLEFOLIUM | 79908 | 1 | 1 | 1 | 1 | 0 | 0 | hemicryptophyte | Eurasian | NA | LC | 3 | 0.66284 | 22.87600 |
+| 80211 | ADONIS AESTIVALIS | Ranunculaceae | binome | ADONIS AESTIVALIS | 80211 | 1 | 0 | 1 | 0 | 0 | 1 | therophyte | Eurasian | NA | NA | 1 | 0.59375 | -0.17226 |
+| 80212 | ADONIS ANNUA | Ranunculaceae | binome | ADONIS ANNUA | 80212 | 1 | 1 | 0 | 0 | 0 | 1 | therophyte | Eurasian | NA | EN | 5 | 0.00000 | -0.25147 |
+| 80232 | ADONIS MICROCARPA | Ranunculaceae | binome | ADONIS MICROCARPA | 80232 | 1 | 0 | 0 | 0 | 0 | 1 | therophyte | Mediterranean | NA | NA | NA | NA | NA |
+| 80302 | AEGILOPS TRIUNCIALIS | Poaceae | binome | AEGILOPS TRIUNCIALIS | 80302 | 1 | 0 | 0 | 0 | 0 | 0 | therophyte | Mediterranean | NA | NA | 5 | 0.21120 | 0.28079 |
+| 80410 | AGRIMONIA EUPATORIA | Rosaceae | binome | AGRIMONIA EUPATORIA | 80410 | 0 | 1 | 0 | 0 | 0 | 0 | hemicryptophyte | Eurasian | NA | LC | 1 | 0.58038 | 5.69790 |
+| 80593 | AGROSTIS CASTELLANA | Poaceae | binome | AGROSTIS CASTELLANA | 80593 | 1 | 0 | 0 | 0 | 0 | 0 | hemicryptophyte | Mediterranean | NA | NA | 5 | NA | NA |
+| 80990 | AJUGA REPTANS | Lamiaceae | binome | AJUGA REPTANS | 80990 | 1 | 1 | 1 | 0 | 0 | 0 | hemicryptophyte | Eurasian | NA | LC | 3 | 0.46349 | 10.86800 |
+| 81295 | ALLIARIA PETIOLATA | Brassicaceae | binome | ALLIARIA PETIOLATA | 81295 | 1 | 1 | 0 | 1 | 1 | 0 | therophyte | Eurasian | NA | LC | 9 | 0.52592 | 4.85140 |
+
+Tabla 2. Comparación de especies de malezas en Francia
+
+#### Representación gráfica
+
+<figure>
+<img src="index_files/figure-gfm/gráfica%20columnas%20francesas-1.png"
+alt="Figura 1. Presencia de malezas en cultivos del Francia según el orgien biogeográfico" />
+<figcaption aria-hidden="true">Figura 1. Presencia de malezas en
+cultivos del Francia según el orgien biogeográfico</figcaption>
+</figure>
+
+### Análisis estadístico
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  en_FR by origen
+    ## t = -6.0246, df = 168.34, p-value = 1.037e-08
+    ## alternative hypothesis: true difference in means between group Eurasian and group Mediterranean is not equal to 0
+    ## 95 percent confidence interval:
+    ##  -0.2438933 -0.1235031
+    ## sample estimates:
+    ##      mean in group Eurasian mean in group Mediterranean 
+    ##                   0.8132530                   0.9969512
+
+Después de haber realizado ambos análisis observamos que hemos obtenido
+un pvalor \< 0.05 por lo que aceptamos la hipótesis alternativa.
 
 # Hipótesis 3
 
@@ -97,7 +147,7 @@ punto una especie está repartida entre distintos grupos de cultivos
 solo tipo de cultivo, mientras que valores altos indican especies
 generalistas conectadas a múltiples sistemas agrícolas.
 
-### Bloque A: Creación de tablas
+## Bloque A: Creación de tablas
 
 Vamos a filtar los datos para que queden solo los que son de interés
 para la hipótesis y generar una tabla con las medias y las dispersiones
@@ -111,7 +161,7 @@ de cada grupo.
 Estadísticos descriptivos del índice de conectividad (c) según la forma
 biológica.
 
-### Bloque B: Contraste de hipótesis (*t*-test de Welch)
+## Bloque B: Contraste de hipótesis (*t*-test de Welch)
 
 Vamos a comprobar mediante el t-test si la diferencia entre la
 conectividad media de los hemicriptófitos (0,473) y la de los terófitos
@@ -133,7 +183,7 @@ Después de haber realizado el análisis observamos que hemos obtenido un
 pvalor \< 0.05 (2.2\*10^⁻16) por lo que aceptamos la hipótesis
 alternativa.
 
-### Bloque C: Diagrama de cajas con dispersión de puntos
+## Bloque C: Diagrama de cajas con dispersión de puntos
 
 Vamos a presentar cómo se reparten todas las especies de cada grupo,
 permitiendo ver el valor central y la dispersión de los datos.
@@ -168,30 +218,30 @@ Se establece un nivel de significación de 0.05. Si el pvalor es inferior
 a 0.05 se rechazará la hipótesis nula; si es superior a 0.05 no se
 rechazará.
 
-## 1. Cargar librerías
+## Cargar librerías
 
-## 2. Cargar los datos
+## Cargar los datos
 
-## 3. Seleccionar los módulos 1 y 3
+## Seleccionar los módulos 1 y 3
 
-## 4. Planteamiento de hipótesis
+## Planteamiento de hipótesis
 
 - H0: Las medias de la variable c son iguales en los módulos 1 y 3.
 - H1: Las medias de la variable c son diferentes en los módulos 1 y 3.
 
-## 5. Visualización de los datos
+## Visualización de los datos
 
     ## Warning: Removed 12 rows containing non-finite outside the scale range
     ## (`stat_boxplot()`).
 
-![](index_files/figure-gfm/unnamed-chunk-8-1.png)<!-- -->
+![](index_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
 
     ## Warning: Removed 10 rows containing non-finite outside the scale range
     ## (`stat_boxplot()`).
 
-![](index_files/figure-gfm/unnamed-chunk-8-2.png)<!-- -->
+![](index_files/figure-gfm/unnamed-chunk-10-2.png)<!-- -->
 
-## 6. Test estadístico
+## Test estadístico
 
     ## 
     ##  Welch Two Sample t-test
@@ -205,7 +255,7 @@ rechazará.
     ## mean of x mean of y 
     ## 0.4149839 0.4544048
 
-## 7. Interpretación de los resultados
+## Interpretación de los resultados
 
 El test t de Welch obtiene un p-valor aproximado de 0.05836.
 

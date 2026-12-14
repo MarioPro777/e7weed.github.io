@@ -10,7 +10,7 @@ output:
     number_sections: TRUE
 ---
 
-```{r setup, include=FALSE}
+```{r setup, include=FALSE, echo=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
 ```
 
@@ -22,22 +22,24 @@ datos <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
 
 ```
 
-# Hipótesis 1
+# Influencia del origen biogeográfico en la presencia de malezas en el Reino Unido y Francia
 
 La distribución de las malezas están fuertemente condicionadas con el clima y la historia evolutiva de cada especie. Las especies de origen euroasiático poseen una amplia tolerancia térmica e hídrica que les permite prosperar en climas templados, frescos y húmedos como el clima oceánico en el Reino Unido. Por el contrario, las especies estrictamente mediterráneas están adaptadas a veranos cálidos e inviernos suaves, por lo que las bajas temperaturas y la elevada humedad de las islas británicas actúan como un filtro climático que limita su establecimiento en los campos de cultivo.
 
 Las hipótesis que se formulan para este caso son:\
 
-- **Hipótesis alternatva (H1)**. El porcentaje de especies de malezas registradas en los cultivos de el Reino Unido es significativamente mayor entre las especies de origen euroasiático que entre las de origen mediterráneo.
+- **Hipótesis alternatva (H1)**. El origen biogeográfico determina significativamente la distribución de las malezas en ambos países: las especies euroasiáticas tienen mayor presencia en Reino Unido mientras que las mediterráneas tienen mayor presencia en Francia.\
 
-- **Hipótesis nula (H0)**. El porcentaje de especies de malezas preswentes en los cultivos de el Reino Unido es igual entre las especies de origen euroasiático y las de origen mediterráneo.
+- **Hipótesis nula (H0)**. La proporción de especies presentes tanto en el Reino Unido como en Francia es igual entre las malezas de origen euroasiático y las de origen mediterráneo.
 
 ```{r seleccion de columnas en Reino Unido}
 datos_ft <- datos %>% 
   filter(taxo == "binome", biogeo %in% c("Mediterranean", "Eurasian"))
 ```
 
-## Análisis descriptivo
+## Datos de Reino Unido
+
+### Análisis descriptivo
 
 ```{r}
 datos_resum <- datos_ft %>% 
@@ -52,13 +54,15 @@ datos_resum <- datos_ft %>%
 knitr::kable(head(datos_ft,10), align = 'c', caption = "Tabla 1. Comparación de especies de malezas en Reino Unido")
 ```
 
-```{r gráfica columnas}
+#### Representación gráfica
+
+```{r gráfica columnas, fig.cap="Figura 1. Presencia de malezas en cultivos del Reino Unido según el orgien biogeográfico"}
 ggplot(datos_resum) + 
   geom_col(aes(x = biogeo, y = porcentaje_UK, fill = biogeo)) +
   labs(x = "Origen biogeográfico", y = "Porcentaje de especies en Reino Unido")
 ```
 
-## Análisis estadístico
+### Análisis estadístico
 
 ```{r}
 origen <- datos_ft %>% 
@@ -70,7 +74,46 @@ en_UK <- datos_ft %>%
 t.test(en_UK ~ origen)
 ```
 
-Después de haber realizado el análisis observamos que hemos obtenido un pvalor < 0.05 (2.2*10^⁻16) por lo que aceptamos la hipótesis alternativa.
+
+## Datos de Francia
+
+### Análisis descriptivo
+
+```{r}
+datos_resum_fr <- datos_ft %>% 
+  group_by(biogeo) %>% 
+  summarise(total_especies = n(),
+            en_FR = sum(jauzein == 1),
+            porcentaje_FR = round(en_FR/total_especies *100, 1))
+```
+
+
+```{r tabla francesa}
+knitr::kable(head(datos_ft,10), align = 'c', caption = "Tabla 2. Comparación de especies de malezas en Francia")
+```
+
+#### Representación gráfica
+
+```{r gráfica columnas francesas, fig.cap="Figura 1. Presencia de malezas en cultivos del Francia según el orgien biogeográfico"}
+ggplot(datos_resum_fr) + 
+  geom_col(aes(x = biogeo, y = porcentaje_FR, fill = biogeo)) +
+  labs(x = "Origen biogeográfico", y = "Porcentaje de especies en Francia")
+```
+
+### Análisis estadístico
+
+```{r}
+origen <- datos_ft %>% 
+  pull(biogeo)
+
+en_FR <- datos_ft %>% 
+  pull(jauzein)
+
+t.test(en_FR ~ origen)
+```
+
+Después de haber realizado ambos análisis observamos que hemos obtenido un pvalor < 0.05 por lo que aceptamos la hipótesis alternativa.
+
 
 ```{r echo=FALSE}
 library(dplyr)
@@ -92,7 +135,7 @@ Para comprobar esto vamos a presentar dos hipótesis:\
 El parámetro c (coeficiente de participación) mide entre 0 y 1 hasta qué punto una especie está repartida entre distintos grupos de cultivos (módulos): valores cercanos a 0 indican especies especialistas de un solo tipo de cultivo, mientras que valores altos indican especies generalistas conectadas a múltiples sistemas agrícolas.
 
 
-### Bloque A: Creación de tablas
+## Bloque A: Creación de tablas
 Vamos a filtar los datos para que queden solo los que son de interés para la hipótesis y generar una tabla con las medias y las dispersiones de cada grupo.
 
 ```{r h3_tabla, echo=FALSE, message=FALSE, warning=FALSE}
@@ -121,7 +164,7 @@ knitr::kable(
 ```
 
 
-### Bloque B: Contraste de hipótesis (*t*-test de Welch)
+## Bloque B: Contraste de hipótesis (*t*-test de Welch)
 Vamos a comprobar mediante el t-test si la diferencia entre la conectividad media de los hemicriptófitos (0,473) y la de los terófitos (0,287) se puede deber al azar o no.
 
 ```{r h3_ttest, echo=FALSE}
@@ -138,7 +181,7 @@ Después de haber realizado el análisis observamos que hemos obtenido un pvalor
 
 
 
-### Bloque C: Diagrama de cajas con dispersión de puntos
+## Bloque C: Diagrama de cajas con dispersión de puntos
 Vamos a presentar cómo se reparten todas las especies de cada grupo, permitiendo ver el valor central y la dispersión de los datos.
 
 ```{r h3_grafico, echo=FALSE, out.width="65%", fig.align='center', fig.cap="Comparación del índice de conectividad entre módulos (c) entre especies hemicriptófitas y terófitas."}
@@ -167,20 +210,20 @@ El objetivo si existen diferencias en los valores de la *variable "c"* entre los
 
 Se establece un nivel de significación de 0.05. Si el pvalor es inferior a 0.05 se rechazará la hipótesis nula; si es superior a 0.05 no se rechazará.
 
-## 1. Cargar librerías
+## Cargar librerías
 
 ```{r}
 library(dplyr)
 library(ggplot2)
 ```
 
-## 2. Cargar los datos
+## Cargar los datos
 
 ```{r}
 tax.discoweed <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
 ```
 
-## 3. Seleccionar los módulos 1 y 3
+## Seleccionar los módulos 1 y 3
 
 ```{r}
 module1 <- tax.discoweed %>%
@@ -190,12 +233,12 @@ module3 <- tax.discoweed %>%
   filter(module == 3)
 ```
 
-## 4. Planteamiento de hipótesis
+## Planteamiento de hipótesis
 
 - H0: Las medias de la variable c son iguales en los módulos 1 y 3.
 - H1: Las medias de la variable c son diferentes en los módulos 1 y 3.
 
-## 5. Visualización de los datos
+## Visualización de los datos
 
 ```{r}
 module1 %>%
@@ -209,7 +252,7 @@ module3 %>%
   labs(x = "Module 3", y = "c")
 ```
 
-## 6. Test estadístico
+## Test estadístico
 
 ```{r}
 c_module1 <- module1 %>% pull(c)
@@ -221,7 +264,7 @@ c_by_module <- t.test(c_module1, c_module3)
 print(c_by_module)
 ```
 
-## 7. Interpretación de los resultados
+## Interpretación de los resultados
 
 El test t de Welch obtiene un p-valor aproximado de 0.05836.
 
