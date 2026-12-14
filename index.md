@@ -1,6 +1,150 @@
-markdown nuevoo
+Weed plant taxonomy in France and UK
 ================
-Juan Carlos Roldan Cabello
-2026-12-09
+Juan Carlos Roldan Cabello, Antonio José Luna Rael, Salvador Isnard
+Galán y Mario Gutierréz Ruiz
+2026-12-14
 
-modificacion
+    ## 
+    ## Adjuntando el paquete: 'dplyr'
+
+    ## The following objects are masked from 'package:stats':
+    ## 
+    ##     filter, lag
+
+    ## The following objects are masked from 'package:base':
+    ## 
+    ##     intersect, setdiff, setequal, union
+
+# Introducción Hipótesis 1
+
+La distribución de las malezas están fuertemente condicionadas con el
+clima y la historia evolutiva de cada especie. Las especies de origen
+euroasiático poseen una amplia tolerancia térmica e hídrica que les
+permite prosperar en climas templados, frescos y húmedos como el clima
+oceánico en el Reino Unido. Por el contrario, las especies estrictamente
+mediterráneas están adaptadas a veranos cálidos e inviernos suaves, por
+lo que las bajas temperaturas y la elevada humedad de las islas
+británicas actúan como un filtro climático que limita su establecimiento
+en los campos de cultivo.
+
+Las hipótesis que se formulan para este caso son:  
+
+- **Hipótesis alternatva (H1)**. El porcentaje de especies de malezas
+  registradas en los cultivos de el Reino Unido es significativamente
+  mayor entre las especies de origen euroasiático que entre las de
+  origen mediterráneo.
+
+- **Hipótesis nula (H0)**. El porcentaje de especies de malezas
+  preswentes en los cultivos de el Reino Unido es igual entre las
+  especies de origen euroasiático y las de origen mediterráneo.
+
+## Análisis descriptivo
+
+| taxref10.CD_REF | binome.discoweed | family | taxo | binome.discoweed.noinfra | taxref10.CD_REF.infra | jauzein | za | biovigilance | fse | farmbio | cambecedes | lifeform | biogeo | red.FR | red.UK | module | c | z |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 79684 | ABUTILON THEOPHRASTI | Malvaceae | binome | ABUTILON THEOPHRASTI | 79684 | 1 | 0 | 1 | 0 | 0 | 0 | therophyte | Eurasian | NA | NA | NA | NA | NA |
+| 79908 | ACHILLEA MILLEFOLIUM | Asteraceae | binome | ACHILLEA MILLEFOLIUM | 79908 | 1 | 1 | 1 | 1 | 0 | 0 | hemicryptophyte | Eurasian | NA | LC | 3 | 0.66284 | 22.87600 |
+| 80211 | ADONIS AESTIVALIS | Ranunculaceae | binome | ADONIS AESTIVALIS | 80211 | 1 | 0 | 1 | 0 | 0 | 1 | therophyte | Eurasian | NA | NA | 1 | 0.59375 | -0.17226 |
+| 80212 | ADONIS ANNUA | Ranunculaceae | binome | ADONIS ANNUA | 80212 | 1 | 1 | 0 | 0 | 0 | 1 | therophyte | Eurasian | NA | EN | 5 | 0.00000 | -0.25147 |
+| 80232 | ADONIS MICROCARPA | Ranunculaceae | binome | ADONIS MICROCARPA | 80232 | 1 | 0 | 0 | 0 | 0 | 1 | therophyte | Mediterranean | NA | NA | NA | NA | NA |
+| 80302 | AEGILOPS TRIUNCIALIS | Poaceae | binome | AEGILOPS TRIUNCIALIS | 80302 | 1 | 0 | 0 | 0 | 0 | 0 | therophyte | Mediterranean | NA | NA | 5 | 0.21120 | 0.28079 |
+| 80410 | AGRIMONIA EUPATORIA | Rosaceae | binome | AGRIMONIA EUPATORIA | 80410 | 0 | 1 | 0 | 0 | 0 | 0 | hemicryptophyte | Eurasian | NA | LC | 1 | 0.58038 | 5.69790 |
+| 80593 | AGROSTIS CASTELLANA | Poaceae | binome | AGROSTIS CASTELLANA | 80593 | 1 | 0 | 0 | 0 | 0 | 0 | hemicryptophyte | Mediterranean | NA | NA | 5 | NA | NA |
+| 80990 | AJUGA REPTANS | Lamiaceae | binome | AJUGA REPTANS | 80990 | 1 | 1 | 1 | 0 | 0 | 0 | hemicryptophyte | Eurasian | NA | LC | 3 | 0.46349 | 10.86800 |
+| 81295 | ALLIARIA PETIOLATA | Brassicaceae | binome | ALLIARIA PETIOLATA | 81295 | 1 | 1 | 0 | 1 | 1 | 0 | therophyte | Eurasian | NA | LC | 9 | 0.52592 | 4.85140 |
+
+Tabla 1. Comparación de especies de malezas en Reino Unido
+
+![](index_files/figure-gfm/gráfica%20columnas-1.png)<!-- -->
+
+## Análisis estadístico
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  en_UK by origen
+    ## t = 9.3277, df = 171.57, p-value < 2.2e-16
+    ## alternative hypothesis: true difference in means between group Eurasian and group Mediterranean is not equal to 0
+    ## 95 percent confidence interval:
+    ##  0.2777471 0.4268518
+    ## sample estimates:
+    ##      mean in group Eurasian mean in group Mediterranean 
+    ##                 0.361445783                 0.009146341
+
+Después de haber realizado el análisis observamos que hemos obtenido un
+pvalor \< 0.05 (2.2\*10^⁻16) por lo que aceptamos la hipótesis
+alternativa.
+
+## Introducción Hipótesis 3
+
+La Hipótesis 3 comprueba si la estrategia de supervivencia de las malas
+hierbas influye en la capacidad que poseen para colonizar distintos
+tipos de cultivos y espacios agrícolas. Para ello se va a comparar dos
+variables de la tabla: la forma biológica y el índice de conectividad
+entre módulos Para comprobar esto vamos a presentar dos hipótesis:  
+
+- **Hipótesis nula (H0)**: El índice medio de conectividad entre
+  módulos (c) es igual en especies terófitas y en las hemicriptófitas
+  (terófitos).  
+- **Hipótesis alternativa (H1)**: El índice medio de conectividad entre
+  módulos (c) es diferente entre ambos grupos
+  (hemicriptófitosterófitos), presentando los hemicriptófitos una mayor
+  conectividad porque son perennes y generalistas.  
+
+El parámetro c (coeficiente de participación) mide entre 0 y 1 hasta qué
+punto una especie está repartida entre distintos grupos de cultivos
+(módulos): valores cercanos a 0 indican especies especialistas de un
+solo tipo de cultivo, mientras que valores altos indican especies
+generalistas conectadas a múltiples sistemas agrícolas.
+
+### Bloque A: Creación de tablas
+
+Vamos a filtar los datos para que queden solo los que son de interés
+para la hipótesis y generar una tabla con las medias y las dispersiones
+de cada grupo.
+
+| Forma biológica | N.º especies (n) | Media (c) | Desv. típica | Mediana (c) |
+|:---------------:|:----------------:|:---------:|:------------:|:-----------:|
+| hemicryptophyte |       360        |   0.473   |    0.227     |    0.538    |
+|   therophyte    |       625        |   0.287   |    0.249     |    0.278    |
+
+Estadísticos descriptivos del índice de conectividad (c) según la forma
+biológica.
+
+#### Bloque B: Contraste de hipótesis (*t*-test de Welch)
+
+Vamos a comprobar mediante el t-test si la diferencia entre la
+conectividad media de los hemicriptófitos (0,473) y la de los terófitos
+(0,287) se puede deber al azar o no.
+
+    ## 
+    ##  Welch Two Sample t-test
+    ## 
+    ## data:  conectividad by grupo
+    ## t = 11.937, df = 807.9, p-value < 2.2e-16
+    ## alternative hypothesis: true difference in means between group hemicryptophyte and group therophyte is not equal to 0
+    ## 95 percent confidence interval:
+    ##  0.1551092 0.2161587
+    ## sample estimates:
+    ## mean in group hemicryptophyte      mean in group therophyte 
+    ##                     0.4725215                     0.2868875
+
+Después de haber realizado el análisis observamos que hemos obtenido un
+pvalor \< 0.05 (2.2\*10^⁻16) por lo que aceptamos la hipótesis
+alternativa.
+
+#### Bloque C: Diagrama de cajas con dispersión de puntos
+
+Vamos a presentar cómo se reparten todas las especies de cada grupo,
+permitiendo ver el valor central y la dispersión de los datos.
+
+<div class="figure" style="text-align: center">
+
+<img src="index_files/figure-gfm/h3_grafico-1.png" alt="Comparación del índice de conectividad entre módulos (c) entre especies hemicriptófitas y terófitas." width="65%" />
+<p class="caption">
+
+Comparación del índice de conectividad entre módulos (c) entre especies
+hemicriptófitas y terófitas.
+</p>
+
+</div>

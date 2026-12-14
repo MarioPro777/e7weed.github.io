@@ -1,17 +1,161 @@
 ---
-title: "markdown nuevoo"
-author: "Juan Carlos Roldan Cabello"
-date: "2026-12-09"
+title: "Weed plant taxonomy in France and UK"
+author: "Juan Carlos Roldan Cabello, Antonio José Luna Rael, Salvador Isnard Galán y Mario Gutierréz Ruiz"
+date: "`r Sys.Date()`"
 output: 
   github_document:
-    html_preview: false
+    html_preview: FALSE
   html_document:
-    toc: true
-    number_sections: true
+    toc: TRUE
+    number_sections: TRUE
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+```{r creacion de datos, echo=FALSE}
+library(dplyr)
+library(ggplot2)
+
+datos <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
+
+```
+
+# Introducción Hipótesis 1
+
+La distribución de las malezas están fuertemente condicionadas con el clima y la historia evolutiva de cada especie. Las especies de origen euroasiático poseen una amplia tolerancia térmica e hídrica que les permite prosperar en climas templados, frescos y húmedos como el clima oceánico en el Reino Unido. Por el contrario, las especies estrictamente mediterráneas están adaptadas a veranos cálidos e inviernos suaves, por lo que las bajas temperaturas y la elevada humedad de las islas británicas actúan como un filtro climático que limita su establecimiento en los campos de cultivo.
+
+Las hipótesis que se formulan para este caso son:\
+
+- **Hipótesis alternatva (H1)**. El porcentaje de especies de malezas registradas en los cultivos de el Reino Unido es significativamente mayor entre las especies de origen euroasiático que entre las de origen mediterráneo.
+
+- **Hipótesis nula (H0)**. El porcentaje de especies de malezas preswentes en los cultivos de el Reino Unido es igual entre las especies de origen euroasiático y las de origen mediterráneo.
+
+```{r seleccion de columnas en Reino Unido}
+datos_ft <- datos %>% 
+  filter(taxo == "binome", biogeo %in% c("Mediterranean", "Eurasian"))
+```
+
+## Análisis descriptivo
+
+```{r}
+datos_resum <- datos_ft %>% 
+  group_by(biogeo) %>% 
+  summarise(total_especies = n(),
+            en_UK = sum(fse == 1),
+            porcentaje_UK = round(en_UK/total_especies *100, 1))
+```
+
+
+```{r tabla}
+knitr::kable(head(datos_ft,10), align = 'c', caption = "Tabla 1. Comparación de especies de malezas en Reino Unido")
+```
+
+```{r gráfica columnas}
+ggplot(datos_resum) + 
+  geom_col(aes(x = biogeo, y = porcentaje_UK, fill = biogeo)) +
+  labs(x = "Origen biogeográfico", y = "Porcentaje de especies en Reino Unido")
+```
+
+## Análisis estadístico
+
+```{r}
+origen <- datos_ft %>% 
+  pull(biogeo)
+
+en_UK <- datos_ft %>% 
+  pull(fse)
+
+t.test(en_UK ~ origen)
+```
+
+Después de haber realizado el análisis observamos que hemos obtenido un pvalor < 0.05 (2.2*10^⁻16) por lo que aceptamos la hipótesis alternativa.
+
+```{r echo=FALSE}
+library(dplyr)
+library(ggplot2)
+```
+
+```{r echo=FALSE}
+library(readxl)
+datos<-read.csv("tax.discoweed_18Dec2017_zenodo.csv")
+```
+
+
+
+## Introducción Hipótesis 3
+La Hipótesis 3 comprueba si la estrategia de supervivencia de las malas hierbas influye en la capacidad que poseen para colonizar distintos tipos de cultivos y espacios agrícolas. Para ello se  va a comparar dos variables de la tabla: la forma biológica y el índice de conectividad entre módulos
+Para comprobar esto vamos a presentar dos hipótesis:\
+
+- **Hipótesis nula (H0)**: El índice medio de conectividad entre módulos (c) es igual en especies terófitas y en las hemicriptófitas (terófitos).\
+- **Hipótesis alternativa (H1)**: El índice medio de conectividad entre módulos (c) es diferente entre ambos grupos (hemicriptófitosterófitos), presentando los hemicriptófitos una mayor conectividad porque son perennes y generalistas.\
+
+El parámetro c (coeficiente de participación) mide entre 0 y 1 hasta qué punto una especie está repartida entre distintos grupos de cultivos (módulos): valores cercanos a 0 indican especies especialistas de un solo tipo de cultivo, mientras que valores altos indican especies generalistas conectadas a múltiples sistemas agrícolas.
+
+
+### Bloque A: Creación de tablas
+Vamos a filtar los datos para que queden solo los que son de interés para la hipótesis y generar una tabla con las medias y las dispersiones de cada grupo.
+
+```{r h3_tabla, echo=FALSE, message=FALSE, warning=FALSE}
+datos_h3 <- datos %>%
+  filter(
+	taxo == "binome",
+	lifeform %in% c("therophyte", "hemicryptophyte"),
+	!is.na(c)
+  )
+
+resumen_h3 <- datos_h3 %>%
+  group_by(lifeform) %>%
+  summarise(
+	n = n(),
+	media_c = round(mean(c), 3),
+	sd_c = round(sd(c), 3),
+	mediana_c = round(median(c), 3)
+  )
+
+knitr::kable(
+  resumen_h3,
+  align = "c",
+  col.names = c("Forma biológica", "N.º especies (n)", "Media (c)", "Desv. típica", "Mediana (c)"),
+  caption = "Estadísticos descriptivos del índice de conectividad (c) según la forma biológica."
+)
+```
+
+
+#### Bloque B: Contraste de hipótesis (*t*-test de Welch)
+Vamos a comprobar mediante el t-test si la diferencia entre la conectividad media de los hemicriptófitos (0,473) y la de los terófitos (0,287) se puede deber al azar o no.
+
+```{r h3_ttest, echo=FALSE}
+grupo <- datos_h3 %>%
+  pull(lifeform)
+
+conectividad <- datos_h3 %>%
+  pull(c)
+
+t.test(conectividad ~ grupo)
+```
+
+Después de haber realizado el análisis observamos que hemos obtenido un pvalor < 0.05 (2.2*10^⁻16) por lo que aceptamos la hipótesis alternativa.
+
+
+
+#### Bloque C: Diagrama de cajas con dispersión de puntos
+Vamos a presentar cómo se reparten todas las especies de cada grupo, permitiendo ver el valor central y la dispersión de los datos.
+
+```{r h3_grafico, echo=FALSE, out.width="65%", fig.align='center', fig.cap="Comparación del índice de conectividad entre módulos (c) entre especies hemicriptófitas y terófitas."}
+datos_h3 %>%
+  ggplot(aes(x = lifeform, y = c, color = lifeform)) +
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) +
+  geom_jitter(width = 0.25, alpha = 0.35) +
+  labs(
+	x = "Forma biológica (lifeform)",
+	y = "Índice de conectividad entre módulos (c)"
+  ) +
+  theme(legend.position = "none")
+
+
+
 ```
 
 # Test de independencia
