@@ -70,6 +70,7 @@ en_UK <- datos_ft %>%
 t.test(en_UK ~ origen)
 ```
 
+Después de haber realizado el análisis observamos que hemos obtenido un pvalor < 0.05 (2.2*10⁻16) por lo que aceptamos la hipótesis alternativa.
 
 ```{r echo=FALSE}
 library(dplyr)

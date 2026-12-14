@@ -69,6 +69,10 @@ Tabla 1. Comparación de especies de malezas en Reino Unido
     ##      mean in group Eurasian mean in group Mediterranean 
     ##                 0.361445783                 0.009146341
 
+Después de haber realizado el análisis observamos que hemos obtenido un
+pvalor \< 0.05 (2.2\*10⁻16) por lo que aceptamos la hipótesis
+alternativa.
+
 ## Introducción Hipótesis 3
 
 La Hipótesis 3 comprueba si la estrategia de supervivencia de las malas
