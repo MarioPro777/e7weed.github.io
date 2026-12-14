@@ -27,14 +27,14 @@ en los campos de cultivo.
 
 Las hipótesis que se formulan para este caso son:  
 
-- *Hipótesis alternatva (H1)*. El porcentaje de especies de malezas
+- **Hipótesis alternatva (H1)**. El porcentaje de especies de malezas
   registradas en los cultivos de el Reino Unido es significativamente
   mayor entre las especies de origen euroasiático que entre las de
   origen mediterráneo.
 
-- *Hipótesis nula (H0)*. El porcentaje de especies de malezas preswentes
-  en los cultivos de el Reino Unido es igual entre las especies de
-  origen euroasiático y las de origen mediterráneo.
+- **Hipótesis nula (H0)**. El porcentaje de especies de malezas
+  preswentes en los cultivos de el Reino Unido es igual entre las
+  especies de origen euroasiático y las de origen mediterráneo.
 
 ## Análisis descriptivo
 
@@ -73,15 +73,17 @@ Tabla 1. Comparación de especies de malezas en Reino Unido
 
 La Hipótesis 3 comprueba si la estrategia de supervivencia de las malas
 hierbas influye en la capacidad que poseen para colonizar distintos
-tipos de cultivos y redes agrícolas. Para ello contrasta dos variables
-de la tabla: la forma biológica y el índice de conectividad entre
-módulos Para comprobar esto vamos a presentar dos hipótesis: Hipótesis
-nula (H0): El índice medio de conectividad entre módulos (c) es igual en
-especies terófitas y en las hemicriptófitas (terófitos). Hipótesis
-alternativa (H1): El índice medio de conectividad entre módulos (c) es
-diferente entre ambos grupos (hemicriptófitosterófitos), presentando los
-hemicriptófitos una mayor conectividad porque son perennes y
-generalistas.
+tipos de cultivos y espacios agrícolas. Para ello se va a comparar dos
+variables de la tabla: la forma biológica y el índice de conectividad
+entre módulos Para comprobar esto vamos a presentar dos hipótesis:  
+
+- **Hipótesis nula (H0)**: El índice medio de conectividad entre
+  módulos (c) es igual en especies terófitas y en las hemicriptófitas
+  (terófitos).  
+- **Hipótesis alternativa (H1)**: El índice medio de conectividad entre
+  módulos (c) es diferente entre ambos grupos
+  (hemicriptófitosterófitos), presentando los hemicriptófitos una mayor
+  conectividad porque son perennes y generalistas.  
 
 El parámetro c (coeficiente de participación) mide entre 0 y 1 hasta qué
 punto una especie está repartida entre distintos grupos de cultivos
