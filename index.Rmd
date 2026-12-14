@@ -2,7 +2,7 @@
 title: "Weed plant taxonomy in France and UK"
 author: "Juan Carlos Roldan Cabello, Antonio José Luna Rael, Salvador Isnard Galán y Mario Gutierréz Ruiz"
 date: "`r Sys.Date()`"
-output: 
+output:
   github_document:
     html_preview: FALSE
   html_document:
@@ -22,7 +22,7 @@ datos <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
 
 ```
 
-# Introducción Hipótesis 1
+# Hipótesis 1
 
 La distribución de las malezas están fuertemente condicionadas con el clima y la historia evolutiva de cada especie. Las especies de origen euroasiático poseen una amplia tolerancia térmica e hídrica que les permite prosperar en climas templados, frescos y húmedos como el clima oceánico en el Reino Unido. Por el contrario, las especies estrictamente mediterráneas están adaptadas a veranos cálidos e inviernos suaves, por lo que las bajas temperaturas y la elevada humedad de las islas británicas actúan como un filtro climático que limita su establecimiento en los campos de cultivo.
 
@@ -82,9 +82,7 @@ library(readxl)
 datos<-read.csv("tax.discoweed_18Dec2017_zenodo.csv")
 ```
 
-
-
-## Introducción Hipótesis 3
+# Hipótesis 3
 La Hipótesis 3 comprueba si la estrategia de supervivencia de las malas hierbas influye en la capacidad que poseen para colonizar distintos tipos de cultivos y espacios agrícolas. Para ello se  va a comparar dos variables de la tabla: la forma biológica y el índice de conectividad entre módulos
 Para comprobar esto vamos a presentar dos hipótesis:\
 
@@ -123,7 +121,7 @@ knitr::kable(
 ```
 
 
-#### Bloque B: Contraste de hipótesis (*t*-test de Welch)
+### Bloque B: Contraste de hipótesis (*t*-test de Welch)
 Vamos a comprobar mediante el t-test si la diferencia entre la conectividad media de los hemicriptófitos (0,473) y la de los terófitos (0,287) se puede deber al azar o no.
 
 ```{r h3_ttest, echo=FALSE}
@@ -140,7 +138,7 @@ Después de haber realizado el análisis observamos que hemos obtenido un pvalor
 
 
 
-#### Bloque C: Diagrama de cajas con dispersión de puntos
+### Bloque C: Diagrama de cajas con dispersión de puntos
 Vamos a presentar cómo se reparten todas las especies de cada grupo, permitiendo ver el valor central y la dispersión de los datos.
 
 ```{r h3_grafico, echo=FALSE, out.width="65%", fig.align='center', fig.cap="Comparación del índice de conectividad entre módulos (c) entre especies hemicriptófitas y terófitas."}

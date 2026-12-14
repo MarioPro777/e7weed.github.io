@@ -15,7 +15,7 @@ Galán y Mario Gutierréz Ruiz
     ## 
     ##     intersect, setdiff, setequal, union
 
-# Introducción Hipótesis 1
+# Hipótesis 1
 
 La distribución de las malezas están fuertemente condicionadas con el
 clima y la historia evolutiva de cada especie. Las especies de origen
@@ -75,7 +75,7 @@ Después de haber realizado el análisis observamos que hemos obtenido un
 pvalor \< 0.05 (2.2\*10^⁻16) por lo que aceptamos la hipótesis
 alternativa.
 
-## Introducción Hipótesis 3
+# Hipótesis 3
 
 La Hipótesis 3 comprueba si la estrategia de supervivencia de las malas
 hierbas influye en la capacidad que poseen para colonizar distintos
@@ -111,7 +111,7 @@ de cada grupo.
 Estadísticos descriptivos del índice de conectividad (c) según la forma
 biológica.
 
-#### Bloque B: Contraste de hipótesis (*t*-test de Welch)
+### Bloque B: Contraste de hipótesis (*t*-test de Welch)
 
 Vamos a comprobar mediante el t-test si la diferencia entre la
 conectividad media de los hemicriptófitos (0,473) y la de los terófitos
@@ -133,7 +133,7 @@ Después de haber realizado el análisis observamos que hemos obtenido un
 pvalor \< 0.05 (2.2\*10^⁻16) por lo que aceptamos la hipótesis
 alternativa.
 
-#### Bloque C: Diagrama de cajas con dispersión de puntos
+### Bloque C: Diagrama de cajas con dispersión de puntos
 
 Vamos a presentar cómo se reparten todas las especies de cada grupo,
 permitiendo ver el valor central y la dispersión de los datos.
