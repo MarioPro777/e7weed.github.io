@@ -70,7 +70,7 @@ Tabla 1. Comparación de especies de malezas en Reino Unido
     ##                 0.361445783                 0.009146341
 
 Después de haber realizado el análisis observamos que hemos obtenido un
-pvalor \< 0.05 (2.2\*10⁻16) por lo que aceptamos la hipótesis
+pvalor \< 0.05 (2.2\*10^⁻16) por lo que aceptamos la hipótesis
 alternativa.
 
 ## Introducción Hipótesis 3
@@ -126,6 +126,10 @@ conectividad media de los hemicriptófitos (0,473) y la de los terófitos
     ## sample estimates:
     ## mean in group hemicryptophyte      mean in group therophyte 
     ##                     0.4725215                     0.2868875
+
+Después de haber realizado el análisis observamos que hemos obtenido un
+pvalor \< 0.05 (2.2\*10^⁻16) por lo que aceptamos la hipótesis
+alternativa.
 
 #### Bloque C: Diagrama de cajas con dispersión de puntos
 
