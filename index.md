@@ -114,6 +114,118 @@ cultivos del Francia según el orgien biogeográfico</figcaption>
 Después de haber realizado ambos análisis observamos que hemos obtenido
 un pvalor \< 0.05 por lo que aceptamos la hipótesis alternativa.
 
+# Forma biológica según país
+
+## Filtrado y variables
+
+``` r
+datos <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
+```
+
+``` r
+datos_h2 <- datos %>%
+  filter(taxo == "binome", !is.na(lifeform)) %>%
+  mutate(
+    pais = as.factor(ifelse(fse == 1, "Reino Unido", "Francia")),
+    es_anual = ifelse(lifeform == "therophyte", 1, 0)
+  )
+```
+
+## Cálculo de porcentajes
+
+``` r
+tabla_h2 <- datos_h2 %>%
+  group_by(pais) %>%
+  summarise(
+    total = n(),
+    anuales = sum(lifeform == "therophyte"),
+    porcentaje_anuales = round(anuales / total * 100, 1)
+  )
+```
+
+## Tabla de resultados
+
+``` r
+knitr::kable(tabla_h2, align = "c", caption = "Porcentaje de especies anuales (therophyte) en Francia y el Reino Unido")
+```
+
+|    pais     | total | anuales | porcentaje_anuales |
+|:-----------:|:-----:|:-------:|:------------------:|
+|   Francia   | 1193  |   747   |        62.6        |
+| Reino Unido |  314  |   127   |        40.4        |
+
+Porcentaje de especies anuales (therophyte) en Francia y el Reino Unido
+
+## Gráfico de barras
+
+``` r
+ggplot(tabla_h2) +
+  geom_col(aes(x = pais, y = porcentaje_anuales, fill = pais)) +
+  xlab("País (según variable fse)") +
+  ylab("Porcentaje de especies anuales (%)")
+```
+
+<img src="index_files/figure-gfm/grafico_barras-1.png" alt="" style="display: block; margin: auto;" />
+
+## Modelo estadístico
+
+``` r
+modelo_h2 <- glm(data = datos_h2, es_anual ~ pais, family = "binomial")
+summary(modelo_h2)
+```
+
+    ## 
+    ## Call:
+    ## glm(formula = es_anual ~ pais, family = "binomial", data = datos_h2)
+    ## 
+    ## Coefficients:
+    ##                 Estimate Std. Error z value Pr(>|z|)    
+    ## (Intercept)      0.51575    0.05984   8.619  < 2e-16 ***
+    ## paisReino Unido -0.90267    0.12962  -6.964 3.31e-12 ***
+    ## ---
+    ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+    ## 
+    ## (Dispersion parameter for binomial family taken to be 1)
+    ## 
+    ##     Null deviance: 2050.4  on 1506  degrees of freedom
+    ## Residual deviance: 2000.8  on 1505  degrees of freedom
+    ## AIC: 2004.8
+    ## 
+    ## Number of Fisher Scoring iterations: 4
+
+``` r
+(exp(coef(modelo_h2)[2]) - 1) * 100
+```
+
+    ## paisReino Unido 
+    ##       -59.45135
+
+## Interpretación
+
+En los cultivos del Reino Unido (`fse = 1`), las plantas anuales
+(terófitos) representan el 40.4 % del total, frente al 62.6 % en Francia
+(`fse = 0`). Esta diferencia es estadísticamente significativa
+($p < 0,001$), con una reducción del 59.5 % en las probabilidades
+(*odds*) de ser anual en el Reino Unido respecto a Francia, por lo que
+se rechaza la hipótesis nula y se confirma **H1**.
+
+Al integrar los resultados de ambos análisis se observa un patrón
+ecológico coherente impulsado por el **gradiente climático entre Francia
+y el Reino Unido**. En la primera hipótesis comprobamos que las
+condiciones más cálidas de Francia favorecen una mayor proporción de
+malezas de origen **mediterráneo**, mientras que el clima oceánico,
+fresco y húmedo del Reino Unido restringe estas especies y selecciona
+mayoritariamente flora **euroasiática**. Este mismo contraste explica
+los resultados de la segunda hipótesis: la menor presencia de
+**terófitos** en los cultivos británicos frente a Francia responde a que
+el ciclo de vida anual es una adaptación característica de los ambientes
+más secos y mediterráneos para sobrevivir al verano en forma de semilla,
+mientras que la disponibilidad hídrica más estable del Reino Unido
+permite prosperar a especies perennes. En conjunto, ambos análisis
+demuestran que las diferencias climáticas entre Francia y el Reino Unido
+condicionan tanto el origen biogeográfico de las malezas como las
+estrategias biológicas que determinan su éxito en los campos de cultivo.
+
 # Hipótesis 3
 
 La Hipótesis 3 comprueba si la estrategia de supervivencia de las malas
