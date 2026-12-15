@@ -4,6 +4,13 @@ Juan Carlos Roldan Cabello, Antonio José Luna Rael, Salvador Isnard
 Galán y Mario Gutierréz Ruiz
 2026-12-15
 
+``` r
+library(dplyr)
+library(ggplot2)
+
+datos <- read.csv("tax.discoweed_18Dec2017_zenodo.csv")
+```
+
 # Influencia del origen biogeográfico en la presencia de malezas en el Reino Unido y Francia
 
 La distribución de las malezas están fuertemente condicionadas con el
@@ -31,6 +38,18 @@ Las hipótesis que se formulan para este caso son:
 
 ### Análisis descriptivo
 
+``` r
+datos_resum <- datos_ft %>% 
+  group_by(biogeo) %>% 
+  summarise(total_especies = n(),
+            en_UK = sum(fse == 1),
+            porcentaje_UK = round(en_UK/total_especies *100, 1))
+```
+
+``` r
+knitr::kable(head(datos_ft,10), align = 'c', caption = "Tabla 1. Comparación de especies de malezas en Reino Unido")
+```
+
 | taxref10.CD_REF | binome.discoweed | family | taxo | binome.discoweed.noinfra | taxref10.CD_REF.infra | jauzein | za | biovigilance | fse | farmbio | cambecedes | lifeform | biogeo | red.FR | red.UK | module | c | z |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | 79684 | ABUTILON THEOPHRASTI | Malvaceae | binome | ABUTILON THEOPHRASTI | 79684 | 1 | 0 | 1 | 0 | 0 | 0 | therophyte | Eurasian | NA | NA | NA | NA | NA |
@@ -47,6 +66,12 @@ Las hipótesis que se formulan para este caso son:
 Tabla 1. Comparación de especies de malezas en Reino Unido
 
 #### Representación gráfica
+
+``` r
+ggplot(datos_resum) + 
+  geom_col(aes(x = biogeo, y = porcentaje_UK, fill = biogeo)) +
+  labs(x = "Origen biogeográfico", y = "Porcentaje de especies en Reino Unido")
+```
 
 <figure>
 <img src="index_files/figure-gfm/gráfica%20columnas-1.png"
@@ -115,6 +140,24 @@ Después de haber realizado ambos análisis observamos que hemos obtenido
 un pvalor \< 0.05 por lo que aceptamos la hipótesis alternativa.
 
 # Forma biológica según país
+
+Además del origen biogeográfico, la forma biológica y el ciclo de vida
+de las plantas reflejan su adaptación al clima de cada país. Los
+**terófitos** (plantas anuales que completan su ciclo en una sola
+estación y sobreviven al periodo desfavorable únicamente en forma de
+semilla) predominan en regiones con veranos cálidos y secos, como ocurre
+en gran parte de **Francia**, ya que la latencia de la semilla les
+permite evadir el estrés hídrico estival. En cambio, el clima oceánico
+del **Reino Unido**, con precipitaciones repartidas durante todo el año
+y veranos frescos y húmedos, reduce la sequía del verano y favorece la
+persistencia de especies perennes o bienales frente a las anuales.
+
+- **Hipótesis nula (H0):** La proporción de especies anuales o terófitos
+  es igual entre las malas hierbas presentes en los cultivos del Reino
+  Unido y las de Francia.
+- **Hipótesis alternativa (H1):** El porcentaje de plantas anuales o
+  terófitos es menor entre las malas hierbas presentes en los cultivos
+  del Reino Unido que en los de Francia.
 
 ## Filtrado y variables
 
@@ -206,8 +249,9 @@ En los cultivos del Reino Unido (`fse = 1`), las plantas anuales
 (terófitos) representan el 40.4 % del total, frente al 62.6 % en Francia
 (`fse = 0`). Esta diferencia es estadísticamente significativa
 ($p < 0,001$), con una reducción del 59.5 % en las probabilidades
-(*odds*) de ser anual en el Reino Unido respecto a Francia, por lo que
-se rechaza la hipótesis nula y se confirma **H1**.
+(*odds*) de ser anual en el Reino Unido respecto a Francia. En
+consecuencia, se rechaza la hipótesis nula ($H_0$) y, por ende, se
+confirma la hipótesis alternativa ($H_1$).
 
 Al integrar los resultados de ambos análisis se observa un patrón
 ecológico coherente impulsado por el **gradiente climático entre Francia
@@ -226,7 +270,7 @@ demuestran que las diferencias climáticas entre Francia y el Reino Unido
 condicionan tanto el origen biogeográfico de las malezas como las
 estrategias biológicas que determinan su éxito en los campos de cultivo.
 
-# Hipótesis 3
+# Conectividad segúna la forma biológica
 
 La Hipótesis 3 comprueba si la estrategia de supervivencia de las malas
 hierbas influye en la capacidad que poseen para colonizar distintos
@@ -253,6 +297,31 @@ generalistas conectadas a múltiples sistemas agrícolas.
 Vamos a filtar los datos para que queden solo los que son de interés
 para la hipótesis y generar una tabla con las medias y las dispersiones
 de cada grupo.
+
+``` r
+datos_h3 <- datos %>%
+  filter(
+    taxo == "binome",
+    lifeform %in% c("therophyte", "hemicryptophyte"),
+    !is.na(c)
+  )
+
+resumen_h3 <- datos_h3 %>%
+  group_by(lifeform) %>%
+  summarise(
+    n = n(),
+    media_c = round(mean(c), 3),
+    sd_c = round(sd(c), 3),
+    mediana_c = round(median(c), 3)
+  )
+
+knitr::kable(
+  resumen_h3,
+  align = "c",
+  col.names = c("Forma biológica", "N.º especies (n)", "Media (c)", "Desv. típica", "Mediana (c)"),
+  caption = "Estadísticos descriptivos del índice de conectividad (c) según la forma biológica."
+)
+```
 
 | Forma biológica | N.º especies (n) | Media (c) | Desv. típica | Mediana (c) |
 |:---------------:|:----------------:|:---------:|:------------:|:-----------:|
@@ -289,6 +358,18 @@ alternativa.
 Vamos a presentar cómo se reparten todas las especies de cada grupo,
 permitiendo ver el valor central y la dispersión de los datos.
 
+``` r
+datos_h3 %>%
+  ggplot(aes(x = lifeform, y = c, color = lifeform)) +
+  geom_boxplot(show.legend = FALSE, outlier.shape = NA) +
+  geom_jitter(width = 0.25, alpha = 0.35) +
+  labs(
+    x = "Forma biológica (lifeform)",
+    y = "Índice de conectividad entre módulos (c)"
+  ) +
+  theme(legend.position = "none")
+```
+
 <div class="figure" style="text-align: center">
 
 <img src="index_files/figure-gfm/h3_grafico-1.png" alt="Comparación del índice de conectividad entre módulos (c) entre especies hemicriptófitas y terófitas." width="65%" />
@@ -300,7 +381,7 @@ hemicriptófitas y terófitas.
 
 </div>
 
-# Hipótesis 4
+# Comparación entre módulos
 
 El objetivo si existen diferencias en los valores de la *variable “c”*
 entre los módulos 1 y 3 del conjunto de datos de malezas. Para ello, se
@@ -319,12 +400,6 @@ Se establece un nivel de significación de 0.05. Si el pvalor es inferior
 a 0.05 se rechazará la hipótesis nula; si es superior a 0.05 no se
 rechazará.
 
-## Cargar librerías
-
-## Cargar los datos
-
-## Seleccionar los módulos 1 y 3
-
 ## Planteamiento de hipótesis
 
 - H0: Las medias de la variable c son iguales en los módulos 1 y 3.
@@ -332,17 +407,34 @@ rechazará.
 
 ## Visualización de los datos
 
-    ## Warning: Removed 12 rows containing non-finite outside the scale range
-    ## (`stat_boxplot()`).
+Representamos la distribución de valores “c” correspondientes al módulo
+1
+
+``` r
+module1 %>%
+  ggplot(aes(x = factor(module), y = c)) +
+  geom_boxplot() +
+  labs(x = "Module 1", y = "c")
+```
 
 ![](index_files/figure-gfm/unnamed-chunk-10-1.png)<!-- -->
 
-    ## Warning: Removed 10 rows containing non-finite outside the scale range
-    ## (`stat_boxplot()`).
+Representamos la distribución de valores “c” correspondientes al módulo
+3
 
-![](index_files/figure-gfm/unnamed-chunk-10-2.png)<!-- -->
+``` r
+module3 %>%
+  ggplot(aes(x = factor(module), y = c)) +
+  geom_boxplot() +
+  labs(x = "Module 3", y = "c")
+```
+
+![](index_files/figure-gfm/unnamed-chunk-11-1.png)<!-- -->
 
 ## Test estadístico
+
+Extraemos los valores de “c” de cada módulo y realizamos un t-test para
+comparar las medias de ambos grupos independientes
 
     ## 
     ##  Welch Two Sample t-test
