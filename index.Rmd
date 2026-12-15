@@ -14,7 +14,7 @@ output:
 knitr::opts_chunk$set(echo = FALSE)
 ```
 
-```{r creacion de datos, echo=FALSE}
+```{r creacion de datos, echo=FALSE, message=FALSE, warning=FALSE}
 library(dplyr)
 library(ggplot2)
 
@@ -94,7 +94,7 @@ knitr::kable(head(datos_ft,10), align = 'c', caption = "Tabla 2. Comparación de
 
 #### Representación gráfica
 
-```{r gráfica columnas francesas, fig.cap="Figura 1. Presencia de malezas en cultivos del Francia según el orgien biogeográfico"}
+```{r gráfica columnas francesas, fig.cap="Figura 2. Presencia de malezas en cultivos del Francia según el orgien biogeográfico"}
 ggplot(datos_resum_fr) + 
   geom_col(aes(x = biogeo, y = porcentaje_FR, fill = biogeo)) +
   labs(x = "Origen biogeográfico", y = "Porcentaje de especies en Francia")

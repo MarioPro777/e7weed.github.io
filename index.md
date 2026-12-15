@@ -2,18 +2,7 @@ Weed plant taxonomy in France and UK
 ================
 Juan Carlos Roldan Cabello, Antonio José Luna Rael, Salvador Isnard
 Galán y Mario Gutierréz Ruiz
-2026-12-14
-
-    ## 
-    ## Adjuntando el paquete: 'dplyr'
-
-    ## The following objects are masked from 'package:stats':
-    ## 
-    ##     filter, lag
-
-    ## The following objects are masked from 'package:base':
-    ## 
-    ##     intersect, setdiff, setequal, union
+2026-12-15
 
 # Influencia del origen biogeográfico en la presencia de malezas en el Reino Unido y Francia
 
@@ -103,8 +92,8 @@ Tabla 2. Comparación de especies de malezas en Francia
 
 <figure>
 <img src="index_files/figure-gfm/gráfica%20columnas%20francesas-1.png"
-alt="Figura 1. Presencia de malezas en cultivos del Francia según el orgien biogeográfico" />
-<figcaption aria-hidden="true">Figura 1. Presencia de malezas en
+alt="Figura 2. Presencia de malezas en cultivos del Francia según el orgien biogeográfico" />
+<figcaption aria-hidden="true">Figura 2. Presencia de malezas en
 cultivos del Francia según el orgien biogeográfico</figcaption>
 </figure>
 
